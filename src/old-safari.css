@@ -1,0 +1,51 @@
+/* Safari 12 fallback styles */
+body.old-safari {
+  -webkit-font-smoothing: auto; /* fix text rendering */
+  font-smoothing: auto;
+}
+
+/* Backdrop-filter fallback for .safari-glass */
+body.old-safari .safari-glass,
+body.old-safari .button-fix,
+body.old-safari .safari-strong-red,
+body.old-safari .safari-strong-green,
+body.old-safari .safari-strong-orange,
+body.old-safari .safari-red,
+body.old-safari .safari-green,
+body.old-safari .safari-yellow {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: rgba(253, 134, 134, 0.95) !important; /* fallback solid background */
+}
+
+/* Fix gradient/text for .gradient-text 4338ca */
+body.old-safari .gradient-text {
+  -webkit-background-clip: unset !important;
+  -webkit-text-fill-color: #05402c !important; /* fallback solid color */
+  background-clip: unset !important;
+  color: #f30460 !important;
+}
+
+/* Fix flex/grid gaps if used */
+body.old-safari .grid-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0 !important; /* Safari 12 flex-gap issue fallback */
+}
+
+body.old-safari .grid-container > * {
+  margin: 0.5rem; /* spacing fallback */
+}
+
+/* Button fix fallback 2563eb*/
+body.old-safari .button-fix {
+  background: #01f0dc !important; /* solid color fallback */
+  color: #fff !important;
+}
+
+/* Optional: Safari 12 specific tweaks for any other Tailwind classes */
+body.old-safari .text-sm,
+body.old-safari .text-base,
+body.old-safari .text-lg {
+  line-height: 1.4 !important; /* fix text rendering differences */
+}
